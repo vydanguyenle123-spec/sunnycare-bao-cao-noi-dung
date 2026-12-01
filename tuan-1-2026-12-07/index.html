@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO ĐĂNG BÀI THẬT – TUẦN 1 (7–13/12/2026) – SUNNYCARE</title>
+<style>
+:root{--blue:#1992b0;--orange:#df9317;--bg:#f5f9fa;--text:#1a2535;--text2:#4a5568;--gray2:#e2e8ed;--shadow:0 2px 12px rgba(25,146,176,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(135deg,var(--blue) 0%,#0d7a96 100%);color:#fff;padding:36px 40px 28px}
+.header-logo{font-size:12px;letter-spacing:2.5px;opacity:.75;margin-bottom:8px;text-transform:uppercase}
+.header h1{font-size:28px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+.header .subtitle{opacity:.85;font-size:14px;margin-bottom:10px}
+.total-note{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 16px;font-size:12px;font-weight:600;margin-bottom:16px}
+.header-meta{display:flex;gap:12px;flex-wrap:wrap}
+.header-meta span{background:rgba(255,255,255,.15);border-radius:20px;padding:4px 14px;font-size:12px}
+.container{max-width:1100px;margin:0 auto;padding:32px 24px}
+.section-title{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:var(--gray2)}
+.overview-section{margin-bottom:36px}
+.overview-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:20px}
+.ov-day{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:14px 10px;text-align:center;border-top:3px solid var(--blue);text-decoration:none;color:inherit;transition:transform .15s;display:block}
+.ov-day:hover{transform:translateY(-2px)}
+.ov-day.orange-top{border-top-color:var(--orange)}
+.ov-thu{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--blue);text-transform:uppercase;margin-bottom:4px}
+.orange-top .ov-thu{color:var(--orange)}
+.ov-date{font-size:18px;font-weight:700;line-height:1;margin-bottom:6px}
+.ov-label{font-size:10px;color:var(--text2);line-height:1.4}
+.ov-time{font-size:11px;font-weight:700;color:var(--blue);margin-top:8px}
+.orange-top .ov-time{color:var(--orange)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.sum-card{background:#fff;border-radius:12px;padding:20px 18px;box-shadow:var(--shadow);border-left:4px solid var(--blue)}
+.sum-card.orange{border-left-color:var(--orange)}
+.sum-card .num{font-size:32px;font-weight:700;color:var(--blue)}
+.sum-card.orange .num{color:var(--orange)}
+.sum-card .label{font-size:12px;color:var(--text2);margin-top:2px}
+.fb-section-header{margin-bottom:20px}
+.fb-section-header p{font-size:13px;color:var(--text2);margin-top:4px}
+.fb-feed{display:flex;flex-direction:column;gap:24px}
+.fb-post{background:#fff;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.10);overflow:hidden;max-width:720px;margin:0 auto;width:100%;scroll-margin-top:16px}
+.fb-post-header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.fb-avatar{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #e4e6eb;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.fb-avatar img{width:34px;height:auto;display:block}
+.fb-page-info{flex:1;min-width:0}
+.fb-page-name{font-weight:700;font-size:14px;color:#050505}
+.fb-post-meta{font-size:12px;color:#65676B;margin-top:1px}
+.fb-day-badge{background:var(--blue);color:#fff;border-radius:8px;padding:4px 10px;font-size:10px;font-weight:700;text-align:center;line-height:1.4}
+.fb-caption{padding:2px 16px 12px;font-size:14px;line-height:1.6;color:#050505}
+.story.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.read-more{color:var(--blue);font-size:13px;cursor:pointer;font-weight:600;display:inline-block;margin-top:2px}
+.fb-hashtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fb-hashtag{color:var(--blue);font-size:13px;font-weight:500}
+.media-meta{display:flex;align-items:center;gap:10px;padding:4px 16px 10px;flex-wrap:wrap}
+.media-badge{background:#e6f4f8;color:var(--blue);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+.media-title{font-size:13px;font-weight:600;line-height:1.4}
+.fb-visual.single{background:#f0f2f5}
+.fb-visual.single img{width:100%;height:auto;display:block}
+.cv{position:relative;background:#f0f2f5}
+.cv-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;outline:none;width:100%}
+.cv-track::-webkit-scrollbar{display:none}
+.cv-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.cv-slide img{width:100%;height:100%;object-fit:contain;display:block}
+.cv-btn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#1a2535;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2}
+.cv-btn.prev{left:10px}.cv-btn.next{right:10px}.cv-btn[disabled]{opacity:0;pointer-events:none}
+.cv-count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:3px 10px;font-size:12px;font-weight:700;z-index:2}
+.cv-dots{display:flex;justify-content:center;gap:6px;padding:10px 0 8px;background:#fff}
+.cv-dot{width:8px;height:8px;border-radius:50%;border:none;background:#ccd3d9;cursor:pointer;padding:0}
+.cv-dot.active{background:var(--blue);width:20px;border-radius:4px}
+.reel-box{border-top:1px solid #e4e6eb;background:#f8f9fa}
+.fb-reel-row{display:flex;align-items:center;gap:8px;padding:8px 16px}
+.fb-reel-tag{background:#f3e5f5;color:#7b1fa2;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:700}
+.fb-reel-info{font-size:12px;color:var(--text2)}
+.reel-stage{display:flex;justify-content:center;padding:4px 16px 16px}
+.reel-video{width:100%;max-width:340px;aspect-ratio:9/16;background:#000;border-radius:12px;display:block}
+.fb-schedule{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #e4e6eb;flex-wrap:wrap}
+.fb-sched-text{font-size:12px;color:var(--text2)}
+.fb-sched-channels{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.fb-ch{background:#e6f4f8;color:var(--blue);border-radius:12px;padding:2px 8px;font-size:10px;font-weight:700}
+.fb-reactions{display:flex;padding:6px 16px;border-top:1px solid #e4e6eb}
+.fb-react-btn{flex:1;text-align:center;padding:6px;border-radius:6px;font-size:13px;color:#65676B;font-weight:600}
+.footer{text-align:center;padding:32px;color:#8a949e;font-size:12px}
+@media(max-width:700px){.overview-grid{grid-template-columns:repeat(4,1fr)}.summary{grid-template-columns:repeat(2,1fr)}.header{padding:24px 20px 18px}.container{padding:20px 12px}.header h1{font-size:20px}}
+</style></head><body>
+<div class="header">
+<div class="header-logo">Viện Tâm Lý SUNNYCARE · "Sống thành công"</div>
+<h1>DEMO ĐĂNG BÀI THẬT – TUẦN 1</h1>
+<div class="subtitle">Chuỗi Social Daily · 07/12 – 13/12/2026 · Hiển thị như khi đăng trên Facebook</div>
+<div class="total-note">📋 7 bài · 17 ảnh · 2 reel có nhạc</div>
+<div class="header-meta"><span>🕗 Đăng lúc 08:00 mỗi ngày</span><span>📱 Facebook · Zalo OA · Instagram · Google Maps</span><span>✅ Nội dung và ấn phẩm đã duyệt</span></div>
+</div>
+<div class="container">
+<div class="overview-section"><div class="section-title">Lịch đăng tuần 1</div>
+<div class="overview-grid">
+<a class="ov-day" href="#post-1"><div class="ov-thu">Thứ Hai</div><div class="ov-date">07/12</div><div class="ov-label">Sự nghiệp và phát triển bản thân</div><div class="ov-time">Reel · 08:00</div></a>
+<a class="ov-day orange-top" href="#post-2"><div class="ov-thu">Thứ Ba</div><div class="ov-date">08/12</div><div class="ov-label">Tâm lý trẻ em &amp; thanh thiếu niên</div><div class="ov-time">Carousel · 08:00</div></a>
+<a class="ov-day" href="#post-3"><div class="ov-thu">Thứ Tư</div><div class="ov-date">09/12</div><div class="ov-label">Dịch vụ tham vấn tâm lý</div><div class="ov-time">Banner · 08:00</div></a>
+<a class="ov-day orange-top" href="#post-4"><div class="ov-thu">Thứ Năm</div><div class="ov-date">10/12</div><div class="ov-label">Tình yêu &amp; tiền hôn nhân</div><div class="ov-time">Quote Card · 08:00</div></a>
+<a class="ov-day" href="#post-5"><div class="ov-thu">Thứ Sáu</div><div class="ov-date">11/12</div><div class="ov-label">Tâm lý thời đại số</div><div class="ov-time">Thẻ câu hỏi · 08:00</div></a>
+<a class="ov-day orange-top" href="#post-6"><div class="ov-thu">Thứ Bảy</div><div class="ov-date">12/12</div><div class="ov-label">Hôn nhân gia đình</div><div class="ov-time">Carousel · 08:00</div></a>
+<a class="ov-day" href="#post-7"><div class="ov-thu">Chủ Nhật</div><div class="ov-date">13/12</div><div class="ov-label">Cân bằng và phục hồi tâm lý</div><div class="ov-time">Reel · 08:00</div></a>
+</div></div>
+<div class="summary">
+<div class="sum-card"><div class="num">7</div><div class="label">Bài đăng trong tuần</div></div>
+<div class="sum-card orange"><div class="num">17</div><div class="label">Ảnh (carousel 2 × 7 trang, banner, thẻ trích dẫn, thẻ câu hỏi)</div></div>
+<div class="sum-card"><div class="num">2</div><div class="label">Reel 9:16 có nhạc nền (7/12, 13/12)</div></div>
+<div class="sum-card orange"><div class="num">08:00</div><div class="label">Giờ đăng mỗi ngày</div></div>
+</div>
+<div class="fb-section-header"><div class="section-title">Demo giao diện Facebook – Tuần 07–13/12/2026</div>
+<p>Bấm vào từng ngày ở bảng lịch để nhảy tới bài. Carousel vuốt ngang hoặc dùng mũi tên; reel bấm phát để nghe nhạc. Caption mặc định thu gọn như khi đăng thật, bấm "Xem thêm" để đọc đủ.</p></div>
+<div class="fb-feed">
+<div class="fb-post" id="post-1">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Hai, 07/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ HAI<br>07/12</div></div>
+<div class="fb-caption"><div class="story clamp">Việc nào cũng có vẻ gấp, nhưng không ai làm hết được tất cả trong một ngày. Tối nay, trước khi tắt máy, thử viết ba việc cho sáng mai lên một tờ giấy nhớ nhé.<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#SuNghiep</span> <span class="fb-hashtag">#PhatTrienBanThan</span> </div></div>
+<div class="media-meta"><span class="media-badge">🎬 Reel 9:16</span><span class="media-title">Nhiều việc cùng lúc, hôm nay mình chọn ba việc thôi</span></div><div class="reel-box"><div class="fb-reel-row"><span class="fb-reel-tag">REEL</span><span class="fb-reel-info">9:16 · có nhạc nền · đăng lúc 08:00</span></div><div class="reel-stage"><video class="reel-video" controls playsinline preload="metadata" poster="img/reel-0712-poster.jpg" src="reels/reel-0712.mp4"></video></div></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Sự nghiệp và phát triển bản thân</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-2">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Ba, 08/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ BA<br>08/12</div></div>
+<div class="fb-caption"><div class="story clamp">Sau một lần lỡ to tiếng với con, điều làm mẹ nặng lòng thường là khoảng im lặng đến sau đó. Lệch nhịp giữa mẹ và con là chuyện rất thường, điều quan trọng là hai bên tìm được đường nối lại. Mẹ đã từng quay lại nói với con một câu xin lỗi ngắn chưa?<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#TamLyTreEm</span> <span class="fb-hashtag">#NuoiDayCon</span> </div></div>
+<div class="media-meta"><span class="media-badge">🖼️ Carousel 7 trang</span><span class="media-title">Sau một lần to tiếng, mẹ và con vẫn có thể gần lại</span></div><div class="cv" data-n="7"><div class="cv-count">1/7</div><button class="cv-btn prev" aria-label="Trước">‹</button><button class="cv-btn next" aria-label="Sau">›</button><div class="cv-track" tabindex="0" style="aspect-ratio:1080/1350"><div class="cv-slide"><img src="img/c0812-1.jpg" alt="Trang 1/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-2.jpg" alt="Trang 2/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-3.jpg" alt="Trang 3/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-4.jpg" alt="Trang 4/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-5.jpg" alt="Trang 5/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-6.jpg" alt="Trang 6/7" loading="lazy"></div><div class="cv-slide"><img src="img/c0812-7.jpg" alt="Trang 7/7" loading="lazy"></div></div><div class="cv-dots"><button class="cv-dot active" aria-label="Trang 1"></button><button class="cv-dot" aria-label="Trang 2"></button><button class="cv-dot" aria-label="Trang 3"></button><button class="cv-dot" aria-label="Trang 4"></button><button class="cv-dot" aria-label="Trang 5"></button><button class="cv-dot" aria-label="Trang 6"></button><button class="cv-dot" aria-label="Trang 7"></button></div></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Tâm lý trẻ em &amp; thanh thiếu niên</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-3">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Tư, 09/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ TƯ<br>09/12</div></div>
+<div class="fb-caption"><div class="story clamp">Có những câu hỏi ta gõ vào ô tìm kiếm rồi lại xóa đi. Tham vấn tâm lý không chỉ dành cho lúc đã cạn kiệt. Ở SUNNYCARE, bạn có thể mở lời bằng một câu rất nhỏ, như “dạo này mình hơi lạ”. Buổi gặp 1:1 diễn ra trực tiếp tại TPHCM hoặc trực tuyến, và thông tin của bạn được giữ riêng tư theo chuẩn mực nghề nghiệp. Khi thấy sẵn sàng, bạn nhắn hoặc gọi để đặt hẹn, hoặc viết về infoasst@sunnycare.vn.<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#DichVuThamVan</span> <span class="fb-hashtag">#ThamVanTrucTuyen</span> </div></div>
+<div class="media-meta"><span class="media-badge">🖼️ Banner dịch vụ (bài ghim)</span><span class="media-title">Tham vấn tâm lý SUNNYCARE – một người đồng hành lắng nghe bạn</span></div><div class="fb-visual single"><img src="img/b0912.jpg" alt="Tham vấn tâm lý SUNNYCARE – một người đồng hành lắng nghe bạn"></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Dịch vụ tham vấn tâm lý</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-4">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Năm, 10/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ NĂM<br>10/12</div></div>
+<div class="fb-caption"><div class="story clamp">Lần gần nhất người ấy nói “xem cái này nè”, bạn đã làm gì? Những lời mời nhỏ như thế dễ bị bỏ lỡ nhất, vì nghe quá đỗi bình thường. Lần tới, thử đặt điện thoại xuống và quay sang nhìn người ấy, rồi kể lại ở phần bình luận xem điều gì đã xảy ra.<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#TinhYeu</span> <span class="fb-hashtag">#TienHonNhan</span> </div></div>
+<div class="media-meta"><span class="media-badge">🖼️ Thẻ trích dẫn</span><span class="media-title">Yêu nhau đủ chưa, hay mới đủ thương nhau?</span></div><div class="fb-visual single"><img src="img/q1012.jpg" alt="Yêu nhau đủ chưa, hay mới đủ thương nhau?"></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Tình yêu &amp; tiền hôn nhân</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-5">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Sáu, 11/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ SÁU<br>11/12</div></div>
+<div class="fb-caption"><div class="story clamp">Một lời chúc sinh nhật do máy viết có thể rất đẹp. Nhưng nó không biết mẹ bạn hay thức chờ cửa mỗi lần bạn đi học thêm về trễ. Bạn chọn biểu tượng nào? Nói thêm lý do ở phần bình luận nếu bạn muốn.<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#TamLyThoiDaiSo</span> <span class="fb-hashtag">#AI</span> </div></div>
+<div class="media-meta"><span class="media-badge">🖼️ Thẻ câu hỏi</span><span class="media-title">Điều gì ở bạn là của riêng bạn, dù AI giỏi đến đâu?</span></div><div class="fb-visual single"><img src="img/e1112.jpg" alt="Điều gì ở bạn là của riêng bạn, dù AI giỏi đến đâu?"></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Tâm lý thời đại số</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-6">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Thứ Bảy, 12/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">THỨ BẢY<br>12/12</div></div>
+<div class="fb-caption"><div class="story clamp">Cả nhà đều thương nhau, vậy mà hai vợ chồng vẫn thiếu một khoảng riêng để nói trọn một câu chuyện. Theo Minuchin, ranh giới giống một cái cửa: lúc mở, lúc khép, và ai cũng biết lúc nào là lúc nào. Gia đình nhỏ của bạn đang có khung giờ nào chỉ dành cho hai người?<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#HonNhanGiaDinh</span> <span class="fb-hashtag">#GiaDinh</span> </div></div>
+<div class="media-meta"><span class="media-badge">🖼️ Carousel 7 trang</span><span class="media-title">Ở cùng bố mẹ mà vẫn giữ được không gian riêng cho gia đình nhỏ</span></div><div class="cv" data-n="7"><div class="cv-count">1/7</div><button class="cv-btn prev" aria-label="Trước">‹</button><button class="cv-btn next" aria-label="Sau">›</button><div class="cv-track" tabindex="0" style="aspect-ratio:1080/1350"><div class="cv-slide"><img src="img/c1212-1.jpg" alt="Trang 1/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-2.jpg" alt="Trang 2/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-3.jpg" alt="Trang 3/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-4.jpg" alt="Trang 4/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-5.jpg" alt="Trang 5/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-6.jpg" alt="Trang 6/7" loading="lazy"></div><div class="cv-slide"><img src="img/c1212-7.jpg" alt="Trang 7/7" loading="lazy"></div></div><div class="cv-dots"><button class="cv-dot active" aria-label="Trang 1"></button><button class="cv-dot" aria-label="Trang 2"></button><button class="cv-dot" aria-label="Trang 3"></button><button class="cv-dot" aria-label="Trang 4"></button><button class="cv-dot" aria-label="Trang 5"></button><button class="cv-dot" aria-label="Trang 6"></button><button class="cv-dot" aria-label="Trang 7"></button></div></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Hôn nhân gia đình</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+<div class="fb-post" id="post-7">
+<div class="fb-post-header"><div class="fb-avatar"><img src="img/logo.png" alt="SC"></div><div class="fb-page-info"><div class="fb-page-name">Viện Tâm Lý SUNNYCARE ✓</div><div class="fb-post-meta">Chủ Nhật, 13/12/2026 · 08:00 · 🌐</div></div><div class="fb-day-badge">CHỦ NHẬT<br>13/12</div></div>
+<div class="fb-caption"><div class="story clamp">Nỗi lo chưa có tên thì khó đặt xuống. Tối nay thử viết mỗi nỗi lo thành một dòng, rồi ghi cạnh nó một chữ: Làm, Hỏi hoặc Để đó.<br><br>Viện Tâm lý SUNNYCARE<br>Đặt hẹn: 089 639 7968 · 028 7300 6848</div><span class="read-more">Xem thêm...</span><div class="fb-hashtags"><span class="fb-hashtag">#SUNNYCARE</span> <span class="fb-hashtag">#ThamVanTamLy</span> <span class="fb-hashtag">#SucKhoeTinhThan</span> <span class="fb-hashtag">#CanBangCuocSong</span> <span class="fb-hashtag">#PhucHoiTamLy</span> </div></div>
+<div class="media-meta"><span class="media-badge">🎬 Reel 9:16</span><span class="media-title">Nỗi lo cứ quay vòng trong đầu, mình thử gọi tên từng nỗi lo</span></div><div class="reel-box"><div class="fb-reel-row"><span class="fb-reel-tag">REEL</span><span class="fb-reel-info">9:16 · có nhạc nền · đăng lúc 08:00</span></div><div class="reel-stage"><video class="reel-video" controls playsinline preload="metadata" poster="img/reel-1312-poster.jpg" src="reels/reel-1312.mp4"></video></div></div>
+<div class="fb-schedule"><span class="fb-sched-icon">🕗</span><span class="fb-sched-text">Lĩnh vực: Cân bằng và phục hồi tâm lý</span><div class="fb-sched-channels"><span class="fb-ch">Facebook</span><span class="fb-ch">Zalo OA</span><span class="fb-ch">Instagram</span><span class="fb-ch">Google Maps</span></div></div>
+<div class="fb-reactions"><div class="fb-react-btn">👍 Thích</div><div class="fb-react-btn">💬 Bình luận</div><div class="fb-react-btn">↗ Chia sẻ</div></div></div>
+</div></div>
+<div class="footer">Viện Tâm Lý SUNNYCARE · sunnycare.vn · 028 7300 6848 · infoasst@sunnycare.vn</div>
+<script>
+document.querySelectorAll('.read-more').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode.querySelector('.story');var c=s.classList.toggle('clamp');b.textContent=c?'Xem thêm...':'Thu gọn';});});
+document.querySelectorAll('.cv').forEach(function(cv){
+ var tr=cv.querySelector('.cv-track'),sl=cv.querySelectorAll('.cv-slide'),dots=cv.querySelectorAll('.cv-dot'),cnt=cv.querySelector('.cv-count'),pv=cv.querySelector('.prev'),nx=cv.querySelector('.next'),n=sl.length,cur=0;
+ function upd(){dots.forEach(function(d,i){d.classList.toggle('active',i===cur)});cnt.textContent=(cur+1)+'/'+n;pv.disabled=cur===0;nx.disabled=cur===n-1;}
+ function go(i){cur=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:cur*tr.clientWidth,behavior:'smooth'});upd();}
+ tr.addEventListener('scroll',function(){var i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur){cur=i;upd();}});
+ pv.addEventListener('click',function(){go(cur-1)});nx.addEventListener('click',function(){go(cur+1)});
+ dots.forEach(function(d,i){d.addEventListener('click',function(){go(i)})});
+ tr.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}});
+ upd();
+});
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause();});});});
+</script></body></html>
